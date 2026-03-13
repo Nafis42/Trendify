@@ -29,6 +29,13 @@ app.use("/api/coupons", couponRoutes);
 app.use("/api/payments", paymentRoutes);
 app.use("/api/analytics", analyticsRoutes);
 
+// Basic root route so visiting "/" doesn't return "Cannot GET /"
+if (process.env.NODE_ENV !== "production") {
+	app.get("/", (req, res) => {
+		res.send("Backend API is running. In development, open the frontend dev server (e.g. http://localhost:5173) to see the UI.");
+	});
+}
+
 if (process.env.NODE_ENV === "production") {
 	app.use(express.static(path.join(__dirname, "/frontend/dist")));
 
