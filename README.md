@@ -1,38 +1,65 @@
-<h1 align="center">E-Commerce Store 🛒</h1>
+# Trendify 🛒
 
-![Demo App](/frontend/public/screenshot-for-readme.png)
+A full-stack e-commerce web application built with the MERN stack, featuring a fully functional storefront, secure payments, and an admin dashboard for managing products and tracking sales.
 
-[Video Tutorial on Youtube](https://youtu.be/sX57TLIPNx8)
+![App Screenshot](./frontend/public/Trendify1.png)
 
-About This Course:
 
--   🚀 Project Setup
--   🗄️ MongoDB & Redis Integration
--   💳 Stripe Payment Setup
--   🔐 Robust Authentication System
--   🔑 JWT with Refresh/Access Tokens
--   📝 User Signup & Login
--   🛒 E-Commerce Core
--   📦 Product & Category Management
--   🛍️ Shopping Cart Functionality
--   💰 Checkout with Stripe
--   🏷️ Coupon Code System
--   👑 Admin Dashboard
--   📊 Sales Analytics
--   🎨 Design with Tailwind
--   🛒 Cart & Checkout Process
--   🔒 Security
--   🛡️ Data Protection
--   🚀Caching with Redis
--   ⌛ And a lot more...
+---
 
-### Setup .env file
+## Features
+
+- 🔐 **Authentication** — Secure JWT-based login and signup with access & refresh tokens
+- 🛍️ **Product & Category Management** — Add, edit, and delete products with image uploads
+- 🛒 **Shopping Cart** — Full cart functionality with quantity control
+- 💳 **Stripe Payments** — Integrated checkout with real payment processing
+- 🏷️ **Coupon Code System** — Discount codes at checkout
+- 👑 **Admin Dashboard** — Manage products, view orders, and track revenue
+- 📊 **Sales Analytics** — Visual insights into store performance
+- ⚡ **Redis Caching** — Fast data retrieval using Upstash Redis
+- ☁️ **Cloudinary Integration** — Cloud-based image storage and delivery
+- 🎨 **Responsive UI** — Clean design built with Tailwind CSS
+
+---
+
+## Tech Stack
+
+**Frontend:** React, Tailwind CSS, Zustand  
+**Backend:** Node.js, Express.js  
+**Database:** MongoDB Atlas  
+**Cache:** Redis (Upstash)  
+**Payments:** Stripe  
+**Image Storage:** Cloudinary  
+**Auth:** JWT (Access + Refresh Tokens)
+
+---
+
+## Getting Started
+
+### Prerequisites
+- Node.js (v18+)
+- npm
+
+### Installation
 
 ```bash
-PORT=5000
-MONGO_URI=your_mongo_uri
+# Clone the repository
+git clone https://github.com/Nafis42/Trendify.git
+cd Trendify
 
-UPSTASH_REDIS_URL=your_redis_url
+# Install dependencies
+npm install
+```
+
+### Environment Variables
+
+Create a `.env` file in the root directory:
+
+```env
+PORT=5000
+MONGO_URI=your_mongodb_uri
+
+UPSTASH_REDIS_URL=your_upstash_redis_url
 
 ACCESS_TOKEN_SECRET=your_access_token_secret
 REFRESH_TOKEN_SECRET=your_refresh_token_secret
@@ -46,14 +73,36 @@ CLIENT_URL=http://localhost:5173
 NODE_ENV=development
 ```
 
-### Run this app locally
+### Run Locally
 
-```shell
+```bash
+# Build the app
 npm run build
-```
 
-### Start the app
-
-```shell
+# Start the server
 npm run start
 ```
+
+Visit `http://localhost:5000` in your browser.
+
+---
+
+## Project Structure
+
+```
+Trendify/
+├── backend/
+│   ├── controllers/
+│   ├── models/
+│   ├── routes/
+│   ├── middleware/
+│   └── lib/
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   └── stores/
+└── package.json
+```
+
+![App Screenshot](./frontend/public/Trendify2.png)

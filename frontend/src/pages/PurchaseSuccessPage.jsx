@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { useCartStore } from "../stores/useCartStore";
 import axios from "../lib/axios";
 import Confetti from "react-confetti";
+import { toast } from "react-hot-toast";
 
 const PurchaseSuccessPage = () => {
 	const [isProcessing, setIsProcessing] = useState(true);
@@ -17,8 +18,11 @@ const PurchaseSuccessPage = () => {
 					sessionId,
 				});
 				clearCart();
+				toast.success("Payment successful! Your order has been created.");
 			} catch (error) {
 				console.log(error);
+				setError("Failed to confirm payment. Please contact support if you were charged.");
+				toast.error("Failed to confirm payment with the server.");
 			} finally {
 				setIsProcessing(false);
 			}
